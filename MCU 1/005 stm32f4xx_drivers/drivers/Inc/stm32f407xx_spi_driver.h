@@ -16,9 +16,9 @@
 
 typedef struct
 {
-	uint8_t SPI_DeviceMode;			/*!< Possible values from  @GPIO_PIN_NUMBER >!*/
-	uint8_t SPI_BusConfig;  			/*!< Possible values from  @GPIO_PIN_MODES >!*/
-	uint8_t SPI_SclkSpeed; 			/*!< Possible values from  @GPIO_PIN_SPEEDS >!*/
+	uint8_t SPI_DeviceMode;
+	uint8_t SPI_BusConfig;
+	uint8_t SPI_SclkSpeed;
 	uint8_t SPI_DFF;
 	uint8_t SPI_CPOL;
 	uint8_t SPI_CPHA;
@@ -31,7 +31,8 @@ typedef struct
  */
 typedef struct
 {
-
-};
+	SPI_RegDef_t		*pSPIx;  //This holds the base address of SPIx
+	SPI_RegDef_t		SPIConfig;
+}SPI_Handle_t;
 
 #endif /* INC_STM32F407XX_SPI_DRIVER_H_ */
