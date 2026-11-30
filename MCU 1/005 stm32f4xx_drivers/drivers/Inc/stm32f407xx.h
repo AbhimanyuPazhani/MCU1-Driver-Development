@@ -328,6 +328,20 @@ typedef struct
  */
 #define SYSCFG_PCLK_DI()			(RCC->APB2ENR &= ~(1<<14))
 
+/*
+ * SPIx peripheral definitions (add after the SYSCFG definitions)
+ */
+#define SPI1					((SPI_RegDef_t*)SPI1_BASEADDR)
+#define SPI2					((SPI_RegDef_t*)SPI2_BASEADDR)
+#define SPI3					((SPI_RegDef_t*)SPI3_BASEADDR)
+
+/*
+ * Reset macros for SPIx peripherals
+ */
+#define SPI1_REG_RESET()		do { (RCC->APB2RSTR |= (1<<12)); (RCC->APB2RSTR &= ~(1<<12)); }while(0)
+#define SPI2_REG_RESET()		do { (RCC->APB1RSTR |= (1<<14)); (RCC->APB1RSTR &= ~(1<<14)); }while(0)
+#define SPI3_REG_RESET()		do { (RCC->APB1RSTR |= (1<<15)); (RCC->APB1RSTR &= ~(1<<15)); }while(0)
+
 
 /*
  * Macros to RESET GPIOx Peripherals
@@ -342,15 +356,16 @@ typedef struct
 #define GPIOH_REG_RESET()			do { (RCC->AHB1RSTR |=(1<<7)); (RCC->AHB1RSTR &= ~(1<<7)); }while(0)
 #define GPIOI_REG_RESET()			do { (RCC->AHB1RSTR |=(1<<8)); (RCC->AHB1RSTR &= ~(1<<8)); }while(0)
 
-#define GPIOA_BASEADDR_TO_CODE(x) ( (x==GPIOA) ? 0 : \
-									(x==GPIOB) ? 1 : \
-									(x==GPIOB) ? 2 : \
-								    (x==GPIOB) ? 3 : \
-								    (x==GPIOB) ? 4 : \
-								    (x==GPIOB) ? 5 : \
-								    (x==GPIOB) ? 6 : \
-								    (x==GPIOB) ? 7 : 0 )
 
+#define GPIO_BASEADDR_TO_CODE(x)  ( (x == GPIOA) ? 0 : \
+                                    (x == GPIOB) ? 1 : \
+                                    (x == GPIOC) ? 2 : \
+                                    (x == GPIOD) ? 3 : \
+                                    (x == GPIOE) ? 4 : \
+                                    (x == GPIOF) ? 5 : \
+                                    (x == GPIOG) ? 6 : \
+                                    (x == GPIOH) ? 7 : \
+                                    (x == GPIOI) ? 8 : 0 )
 /*
  * IRQ(Interrupt Request) Number of stm32f40x MCU
  * NOTE: Update these macros with valid  values according to mcu

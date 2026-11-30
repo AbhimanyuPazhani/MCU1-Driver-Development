@@ -1,5 +1,5 @@
 ../drivers/Src/stm32f407xx_gpio_driver.c:30:6:GPIO_PeriClockControl	20
-../drivers/Src/stm32f407xx_gpio_driver.c:117:6:GPIO_Init	8
+../drivers/Src/stm32f407xx_gpio_driver.c:117:6:GPIO_Init	15
 ../drivers/Src/stm32f407xx_gpio_driver.c:202:6:GPIO_DeInit	10
 ../drivers/Src/stm32f407xx_gpio_driver.c:254:9:GPIO_ReadFromInputPin	1
 ../drivers/Src/stm32f407xx_gpio_driver.c:277:10:GPIO_ReadFromInputPort	1
