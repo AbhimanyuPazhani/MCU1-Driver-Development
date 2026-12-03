@@ -32,7 +32,7 @@ typedef struct
 typedef struct
 {
 	SPI_RegDef_t		*pSPIx;  //This holds the base address of SPIx
-	SPI_RegDef_t		SPIConfig;
+	SPI_Config_t 		SPIConfig;
 }SPI_Handle_t;
 
 /*
@@ -47,8 +47,8 @@ typedef struct
  */
 #define SPI_BUS_CONFIG_FD					1
 #define SPI_BUS_CONFIG_HD					2
-#define SPI_BUS_CONFIG_SIMPLEX_TXONLY		3
-#define SPI_BUS_CONFIG_SIMPLEX_RXONLY		4
+//#define SPI_BUS_CONFIG_SIMPLEX_TXONLY		3
+#define SPI_BUS_CONFIG_SIMPLEX_RXONLY		3
 
 /*
  * @SPI_SclkSpeed
@@ -68,6 +68,23 @@ typedef struct
 #define SPI_DFF_8BITS	0
 #define SPI_DFF_16BITS	1
 
+/*
+ * @SPI_CPHA
+ */
+#define SPI_CPHA_HIGH	1
+#define SPI_CPHA_LOW	0
+
+/*
+ * @SPI_CPOL
+ */
+#define SPI_CPOL_HIGH	1
+#define SPI_CPOL_LOW 	0
+
+/*
+ * @SPI_SSM
+ */
+#define SPI_SSM_EN	1
+#define SPI_SSM_DI 	0
 /***********************************************************************************************
  * 						APIs Supported by this driver
  * 			For more information about the APIs check the function definitions
