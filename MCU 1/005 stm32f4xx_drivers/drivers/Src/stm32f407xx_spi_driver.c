@@ -131,6 +131,15 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx)
     }
 }
 
+uint8_t SPI_GetFlagStatus(SPI_RegDef_t *pSPIx, uint32_t FlagName)
+{
+	if(pSPIx->SR & FlagName)
+	{
+		return FLAG_SET;
+	}
+	return FLAG_RESET;
+
+}
 /*
  * Data send and Receive
  */
@@ -145,11 +154,34 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx)
  *
  * @return            -  0 or 1
  *
- * @Note              -  none
+ * @Note              -  This is Blocking call because of LEN
 
  */
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t Len)
 {
+	while(Len >0)
+	{
+		//1. wait until TXE is SET
+		while(SPI_GetFlagStatus(pSPIx, SPI_TXE_FLAG) == FLAG_RESET);
+
+		//2. Check the DFF bit in CR1
+		if (pSPIx->CR1 & (1<<SPI_CR1_DFF))
+		{
+			//16bit DFF
+			//1. Load the data into the DR
+			pSPIx->DR = *((uint16_t*)pTxBuffer);
+			Len--;
+			Len--;
+			(uint16_t*)pTxBuffer++;
+		}else
+		{
+			//8bit DFF
+			pSPIx->DR = (*pTxBuffer);
+			Len--;
+			pTxBuffer++;
+
+		}
+	}
 
 }
 
