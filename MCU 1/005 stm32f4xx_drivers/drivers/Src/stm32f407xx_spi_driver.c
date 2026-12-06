@@ -78,6 +78,10 @@ void SPI_Init(SPI_Handle_t *pSPIHandle)
 {
 	//Lets configure the SPI_CR1 Register
 	uint32_t tempreg = 0;
+
+	//Peripheral clock control
+	SPI_PeriClockControl(pSPIHandle->pSPIx, ENABLE);
+
 	//1. Configure the Device Mode
 	tempreg |= pSPIHandle->SPIConfig.SPI_DeviceMode << SPI_CR1_MSTR;
 
@@ -256,3 +260,82 @@ void SPI_IRQHandling(SPI_Handle_t *pHandle)
 /*
  * Other Peripheral control APIs
  */
+/*********************************************************************
+ * @fn      		  - SPI_PeripheralControl
+ *
+ * @brief             - This function Enable the SPI
+ *
+ * @param[in]         -
+ * @param[in]         -
+ * @param[in]         -
+ *
+ * @return            -  0 or 1
+ *
+ * @Note              -  none
+
+ */
+void SPI_PeripheralControl(SPI_RegDef_t *pSPIx, uint8_t EnorDi)
+{
+	if(EnorDi == ENABLE)
+	{
+		pSPIx->CR1 |= (1<< SPI_CR1_SPE);
+	}else
+	{
+		pSPIx->CR1 &= ~(1<< SPI_CR1_SPE);
+	}
+
+}
+
+/*********************************************************************
+ * @fn      		  - SPI_SSIConfig
+ *
+ * @brief             - This function enable or disable the SSI Bit
+ *
+ * @param[in]         -
+ * @param[in]         -
+ * @param[in]         -
+ *
+ * @return            -  0 or 1
+ *
+ * @Note              -  none
+
+ */
+
+//SPI SSI Function
+void SPI_SSIConfig(SPI_RegDef_t *pSPIx, uint8_t EnorDi)
+{
+	if(EnorDi == ENABLE)
+		{
+			pSPIx->CR1 |= (1<< SPI_CR1_SSI);
+		}else
+		{
+			pSPIx->CR1 &= ~(1<< SPI_CR1_SSI);
+		}
+}
+
+/*********************************************************************
+ * @fn      		  - SPI_SSOEConfig
+ *
+ * @brief             - This function enable or disable the SSOE Bit
+ *
+ * @param[in]         -
+ * @param[in]         -
+ * @param[in]         -
+ *
+ * @return            -  0 or 1
+ *
+ * @Note              -  none
+
+ */
+
+void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t EnorDi)
+{
+	if(EnorDi == ENABLE)
+			{
+				pSPIx->CR2 |= (1<< SPI_CR2_SSOE);
+			}else
+			{
+				pSPIx->CR2 &= ~(1<< SPI_CR2_SSOE);
+			}
+
+}
