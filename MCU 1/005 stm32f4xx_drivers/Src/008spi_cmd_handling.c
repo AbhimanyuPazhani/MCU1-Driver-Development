@@ -102,9 +102,20 @@ void delay(void)
 	for(uint32_t i =0; i<500000/2; i++);
 }
 
+uint8_t SPI_VerifyResponse(uint8_t ackbyte)
+{
+	if (ackbyte == 0xF5)
+	{
+		//ack
+		return 1;
+	}
+	return 0;
+}
+
 int main (void)
 {
-	uint8_t dummy_byte = 0xff;
+	uint8_t dummy_write = 0xff;
+	uint8_t dummy_read;
 	GPIO_ButtonInit();
 	//This function is used to initialize the GPIO Pins to behave as a SPI2 pins
 	SPI2_GPIOInits();
@@ -131,6 +142,7 @@ int main (void)
 		delay();
 
 		uint8_t ackbyte;
+		uint8_t args[2];
 		//Enable the SPI2 peripheral
 		SPI_PeripheralControl(SPI2,ENABLE);
 
@@ -138,11 +150,21 @@ int main (void)
 		uint8_t commancode = COMMAND_LED_CTRL;
 		SPI_SendData(SPI2, &commancode, 1);
 
+		//Do dummy read to clear of the RXNE
+		SPI_ReceiveData(SPI2, &dummy_read, 1);
+
 		//Send some dummy bit (1Byte) to fetch the response from the slave
-		SPI_SendData(SPI2, &dummy_byte, 1);
+		SPI_SendData(SPI2, &dummy_write, 1);
+		//Read the ack byte received
 		SPI_ReceiveData(SPI2, &ackbyte, 1);
 
-
+		if (SPI_VerifyResponse(ackbyte))
+		{
+			//send Arguments
+			args[0] = LED_PIN;
+			args[1] = LED_ON;
+			SPI_SendData(SPI2, args, 1);
+		}
 
 		//Lets conform the SPI is not BUSY (BSY)
 		while (SPI_GetFlagStatus(SPI2, SPI_BUSY_FLAG));
