@@ -138,6 +138,7 @@ int main (void)
 
 	while(1)
 	{
+		//wait till button is pressed
 		while(! GPIO_ReadFromInputPin(GPIOA, GPIO_PIN_NO_0) );
 		delay();
 
@@ -147,8 +148,8 @@ int main (void)
 		SPI_PeripheralControl(SPI2,ENABLE);
 
 		//1.CMD_LED_CTRL <pin no (1)>  <value(1)>
-		uint8_t commancode = COMMAND_LED_CTRL;
-		SPI_SendData(SPI2, &commancode, 1);
+		uint8_t commandcode = COMMAND_LED_CTRL;
+		SPI_SendData(SPI2, &commandcode, 1);
 
 		//Do dummy read to clear of the RXNE
 		SPI_ReceiveData(SPI2, &dummy_read, 1);
@@ -164,7 +165,47 @@ int main (void)
 			args[0] = LED_PIN;
 			args[1] = LED_ON;
 			SPI_SendData(SPI2, args, 1);
-		}
+		}// End of COMMAND_LED_CTRL
+
+		//2. CMD_SENSOR_READ <analog pin (1)>
+		//wait till button is pressed
+		while(! GPIO_ReadFromInputPin(GPIOA, GPIO_PIN_NO_0) );
+		delay();
+
+		commandcode = COMMAND_SENSOR_READ;
+
+		//send command
+		SPI_SendData(SPI2, &commandcode, 1);
+
+		//Do dummy read to clear of the RXNE
+		SPI_ReceiveData(SPI2, &dummy_read, 1);
+
+		//Send some dummy bit (1Byte) to fetch the response from the slave
+		SPI_SendData(SPI2, &dummy_write, 1);
+		//Read the ack byte received
+		SPI_ReceiveData(SPI2, &ackbyte, 1);
+
+		if (SPI_VerifyResponse(ackbyte))
+			{
+				//send Arguments
+				args[0] = ANALOG_PIN0;
+
+				SPI_SendData(SPI2, args, 1); //sending one Byte
+
+				//Do dummy read to clear of the RXNE
+				SPI_ReceiveData(SPI2, &dummy_read, 1);
+
+				//Insert some delay so that the slave can ready with the data
+				delay();
+
+				//Send some dummy bit (1Byte) to fetch the response from the slave
+				SPI_SendData(SPI2, &dummy_write, 1);
+
+				uint8_t analog_read;
+				SPI_ReceiveData(SPI2, &analog_read, 1);
+			}// End of COMMAND_SENSOR_READ
+
+
 
 		//Lets conform the SPI is not BUSY (BSY)
 		while (SPI_GetFlagStatus(SPI2, SPI_BUSY_FLAG));
