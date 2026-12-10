@@ -6,6 +6,6 @@
 ../drivers/Src/stm32f407xx_gpio_driver.c:303:6:GPIO_WriteToOuputPin	2
 ../drivers/Src/stm32f407xx_gpio_driver.c:331:6:GPIO_WriteToOutputPort	1
 ../drivers/Src/stm32f407xx_gpio_driver.c:350:6:GPIO_ToggleOutputPin	1
-../drivers/Src/stm32f407xx_gpio_driver.c:374:6:GPIO_IRQConfig	12
+../drivers/Src/stm32f407xx_gpio_driver.c:374:6:GPIO_IRQInterruptConfig	12
 ../drivers/Src/stm32f407xx_gpio_driver.c:429:6:GPIO_IRQPriorityConfig	1
 ../drivers/Src/stm32f407xx_gpio_driver.c:456:6:GPIO_IRQHandling	2

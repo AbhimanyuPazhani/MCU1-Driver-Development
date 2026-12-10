@@ -18,6 +18,9 @@
 
 #include"stm32f407xx.h"
 #include<string.h>
+#include <stdio.h>
+
+extern void initialise_monitor_handles();
 
 //command codes
 #define COMMAND_LED_CTRL		0x50
@@ -116,11 +119,16 @@ int main (void)
 {
 	uint8_t dummy_write = 0xff;
 	uint8_t dummy_read;
+	initialise_monitor_handles();
+
+	printf("Application is running\n");
+
 	GPIO_ButtonInit();
 	//This function is used to initialize the GPIO Pins to behave as a SPI2 pins
 	SPI2_GPIOInits();
 	SPI2_Inits();
 
+	printf("SPI Initialized...!\n");
 
 	/*
 	 * We are not using the Software slave management, so this SSI needed only we are using the SSM

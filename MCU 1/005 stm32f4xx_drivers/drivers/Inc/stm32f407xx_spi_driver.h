@@ -27,12 +27,18 @@ typedef struct
 
 
 /*
- * Handles structure for SPIx Peripherals
+ * Handle structure for SPIx Peripherals
  */
 typedef struct
 {
-	SPI_RegDef_t		*pSPIx;  //This holds the base address of SPIx
-	SPI_Config_t 		SPIConfig;
+	SPI_RegDef_t	*pSPIx;		/*!< Holds the base address of SPIx (x = 1, 2, 3) */
+	SPI_Config_t	SPIConfig;	/*!< Holds SPI configuration settings */
+	uint8_t			*pTxBuffer;	/* NEW */ /*!< To store the app's Tx buffer address */
+	uint8_t			*pRxBuffer;	/* NEW */ /*!< To store the app's Rx buffer address */
+	uint32_t		TxLen;		/* NEW */ /*!< To store Tx length (bytes left to send) */
+	uint32_t		RxLen;		/* NEW */ /*!< To store Rx length (bytes left to receive) */
+	uint8_t			TxState;	/* NEW */ /*!< To store Tx state (@SPI_ApplicationStates) */
+	uint8_t			RxState;	/* NEW */ /*!< To store Rx state (@SPI_ApplicationStates) */
 }SPI_Handle_t;
 
 /*
@@ -92,6 +98,33 @@ typedef struct
 #define SPI_TXE_FLAG 	(1<<SPI_SR_TXE)
 #define SPI_RXNE_FLAG	(1<<SPI_SR_RXNE)
 #define SPI_BUSY_FLAG	(1<<SPI_SR_BSY)
+
+/*
+ * @SPI_ApplicationStates						 NEW
+ */
+#define SPI_READY			0
+#define SPI_BUSY_IN_RX		1
+#define SPI_BUSY_IN_TX		2
+
+/*
+ * @SPI_ApplicationEvents
+ * Possible SPI application events (passed to SPI_ApplicationEventCallback)
+ */
+#define SPI_EVENT_TX_CMPLT		1
+#define SPI_EVENT_RX_CMPLT		2
+#define SPI_EVENT_OVR_ERR		3
+#define SPI_EVENT_CRC_ERR		4
+
+void SPI_ClearOVRFlag(SPI_RegDef_t *pSPIx);
+void SPI_CloseTransmisson(SPI_Handle_t *pSPIHandle);
+void SPI_CloseReception(SPI_Handle_t *pSPIHandle);
+
+/*
+ * Application callback
+ */
+void SPI_ApplicationEventCallback(SPI_Handle_t *pSPIHandle, uint8_t AppEv);
+
+
 /***********************************************************************************************
  * 						APIs Supported by this driver
  * 			For more information about the APIs check the function definitions
@@ -113,11 +146,16 @@ void SPI_DeInit(SPI_RegDef_t *pSPIx);
 void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t Len);
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx, uint8_t *pRxBuffer, uint32_t Len);
 
+/*
+ * Data send and Receive in Interrupt mode
+ */
+uint8_t SPI_SendDataIT(SPI_Handle_t *pSPIHandle, uint8_t *pTxBuffer, uint32_t Len);
+uint8_t SPI_ReceiveDataIT(SPI_Handle_t *pSPIHandle, uint8_t *pRxBuffer, uint32_t Len);
 
 /*
  * IRQ configuration and ISR Handling
  */
-void SPI_IRQConfig(uint8_t IRQNumber, uint8_t EnorDi);
+void SPI_IRQInterruptConfig(uint8_t IRQNumber, uint8_t EnorDi);   // was SPI_IRQConfig
 void SPI_IRQPriorityConfig(uint8_t IRQNumber, uint32_t IRQPriority);
 void SPI_IRQHandling(SPI_Handle_t *pHandle);
 
@@ -132,5 +170,7 @@ void SPI_SSIConfig(SPI_RegDef_t *pSPIx, uint8_t EnorDi);
 void SPI_SSOEConfig(SPI_RegDef_t *pSPIx, uint8_t EnorDi);
 
 uint8_t SPI_GetFlagStatus(SPI_RegDef_t *pSPIx, uint32_t FlagName);
+
+
 
 #endif /* INC_STM32F407XX_SPI_DRIVER_H_ */
