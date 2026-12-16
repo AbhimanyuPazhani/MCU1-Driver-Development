@@ -212,4 +212,4 @@ void EXTI9_5_IRQHandler(void)
 	dataAvailable = 1;
 }
 
-
+//I2C protocol started. No programming yet
