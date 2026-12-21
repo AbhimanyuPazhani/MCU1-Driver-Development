@@ -51,4 +51,45 @@ typedef struct
 
 
 
+/***********************************************************************************************
+ * 						APIs Supported by this driver
+ * 			For more information about the APIs check the function definitions
+ ***********************************************************************************************/
+/*
+ * Peripheral clock setup
+ */
+void I2C_PeriClockControl(I2C_RegDef_t *pI2Cx, uint8_t EnorDi);
+
+/*
+ * Init and De-Init
+ */
+void I2C_Init(I2C_Handle_t *pI2CHandle);
+void I2C_DeInit(I2C_RegDef_t *pI2Cx);
+
+/*
+ * Data send and Receive
+ */
+
+/*
+ * Data send and Receive in Interrupt mode
+ */
+
+
+/*
+ * IRQ configuration and ISR Handling
+ */
+void I2C_IRQInterruptConfig(uint8_t IRQNumber, uint8_t EnorDi);   // was I2C_IRQConfig
+void I2C_IRQPriorityConfig(uint8_t IRQNumber, uint32_t IRQPriority);
+
+
+/*
+ * Other Peripheral control APIs
+ */
+void I2C_PeripheralControl(I2C_RegDef_t *pI2Cx, uint8_t EnorDi);
+
+uint8_t I2C_GetFlagStatus(I2C_RegDef_t *pI2Cx, uint32_t FlagName);
+
+
+void I2C_ApplicationEventCallback ( I2C_Handle_t *pI2CHandle, uint8_t AppEv);
+
 #endif /* INC_STM32F407XX_I2C_DRIVER_H_ */
