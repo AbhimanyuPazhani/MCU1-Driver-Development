@@ -103,15 +103,6 @@ void    SPI_ApplicationEventCallback(SPI_Handle_t *pSPIHandle, uint8_t AppEv);
 
 ---
 
-## Clock Measurement Results
-
-Clocks were routed to the **MCO1 pin (PA8)** with a ÷4 prescaler and captured on a logic analyzer.
-
-| HSI (16 MHz ÷ 4 = 4 MHz) | HSE (8 MHz ÷ 4 = 2 MHz) |
-|---|---|
-| ![HSI on MCO1](docs/images/hsi_mco1_pa8_4mhz.png) | ![HSE on MCO1](docs/images/hse_mco1_pa8_2mhz.png) |
-
----
 
 ## Building
 
